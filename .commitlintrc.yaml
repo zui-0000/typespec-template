@@ -2,15 +2,8 @@ extends:
   - "@commitlint/config-conventional"
 
 rules:
-  # type (prefix) の意味
-  # - feat: 新しいスキーマ・エンドポイントの追加
-  # - fix: スキーマ定義の誤り修正
-  # - docs: コメントや README の更新
-  # - refactor: 構造の整理（共通型の切り出しなど、定義内容は変えない）
-  # - chore: 依存更新・ツール設定変更
-  # - ci: CI設定やスクリプトの変更（GitHub Actions等）
-  # - build: TypeSpec のビルド設定変更
-  # - revert: 以前のコミットの取り消し
+  # 使う type だけに絞る。各 type の意味は .claude/docs/commit-conventions.md を参照。
+  # 既定から perf・style・test を外している（テストはなく、整形は tsp format が自動でやるため）
   type-enum:
     - 2
     - always
@@ -23,15 +16,7 @@ rules:
       - build
       - revert
 
-  # subject は必須（0 にすると必須でなくなる）
-  subject-empty:
-    - 2
-    - never
-
-  # 日本語だと subject の大文字開始ルールは邪魔なのでOFF
+  # 「Node・pnpm を上げる」「TypeSpec を上げる」のように、先頭が大文字の固有名詞だと
+  # 既定の subject-case（sentence-case などを禁止）に引っかかるので無効にする
   subject-case:
-    - 0
-
-  # 本文（body）を必須にしない
-  body-empty:
     - 0
