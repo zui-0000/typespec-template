@@ -1,5 +1,5 @@
 {
-  "name": "typespec-schema-template",
+  "name": "typespec-openapi-template",
   "version": "1.0.0",
   "private": true,
   "type": "module",
