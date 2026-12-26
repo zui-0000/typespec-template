@@ -1,5 +1,5 @@
 @summary("Prefecture")
-@doc("都道府県 (JIS X 0401に基づく番号)")
+@doc("都道府県 (JIS X 0401の都道府県コード。1: 北海道 〜 47: 沖縄県)")
 enum Prefecture {
   @doc("北海道") Hokkaido: 1,
   @doc("青森県") Aomori: 2,

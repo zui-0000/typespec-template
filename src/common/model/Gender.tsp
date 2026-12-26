@@ -1,5 +1,5 @@
 @summary("Gender")
-@doc("性別")
+@doc("性別 (0: 男性, 1: 女性)")
 enum Gender {
   @doc("男性")
   Male: 0,

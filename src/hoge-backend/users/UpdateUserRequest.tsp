@@ -11,5 +11,5 @@ model UpdateUserRequest {
   postalCode: PostalCode;
   prefecture: Prefecture;
   addressLine1: AddressLine1;
-  addressLine2: AddressLine2;
+  addressLine2?: AddressLine2;
 }

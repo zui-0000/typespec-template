@@ -175,8 +175,9 @@ components:
         - 千代田区千代田1-1
     AddressLine2:
       type: string
+      minLength: 1
       maxLength: 100
-      description: '住所: 建物名・号室 (最大100文字、任意)'
+      description: '住所: 建物名・号室 (最大100文字)'
       title: AddressLine2
       examples:
         - グランドタワー101号室
@@ -215,7 +216,6 @@ components:
         - postalCode
         - prefecture
         - addressLine1
-        - addressLine2
       properties:
         firstName:
           $ref: '#/components/schemas/FirstName'
@@ -249,6 +249,8 @@ components:
       minimum: 1
       description: 現在のページ番号
       title: CurrentPage
+      examples:
+        - 1
     ErrorItem:
       type: object
       required:
@@ -271,7 +273,7 @@ components:
       type: string
       minLength: 1
       maxLength: 25
-      description: ユーザー名 (最大25文字)
+      description: 名 (最大25文字)
       title: FirstName
       examples:
         - 太郎
@@ -280,7 +282,7 @@ components:
       enum:
         - 0
         - 1
-      description: 性別
+      description: '性別 (0: 男性, 1: 女性)'
       title: Gender
     GetUserResponse:
       type: object
@@ -294,7 +296,6 @@ components:
         - postalCode
         - prefecture
         - addressLine1
-        - addressLine2
       properties:
         id:
           $ref: '#/components/schemas/Uuid'
@@ -338,7 +339,7 @@ components:
       type: string
       minLength: 1
       maxLength: 25
-      description: ユーザー姓 (最大25文字)
+      description: 姓 (最大25文字)
       title: LastName
       examples:
         - 山田
@@ -384,7 +385,6 @@ components:
         - postalCode
         - prefecture
         - addressLine1
-        - addressLine2
       properties:
         id:
           $ref: '#/components/schemas/Uuid'
@@ -410,7 +410,7 @@ components:
     MailAddress:
       type: string
       pattern: ^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$
-      description: メールアドレス (RFC 5322準拠)
+      description: メールアドレス (引用符付きのローカル部など、RFC 5322の一部の書き方は不可)
       title: MailAddress
       examples:
         - user@example.com
@@ -419,6 +419,8 @@ components:
       minimum: 1
       description: 1ページあたりの件数
       title: PerPage
+      examples:
+        - 10
     PhoneNumber:
       type: string
       minLength: 11
@@ -487,7 +489,7 @@ components:
         - 45
         - 46
         - 47
-      description: 都道府県 (JIS X 0401に基づく番号)
+      description: '都道府県 (JIS X 0401の都道府県コード。1: 北海道 〜 47: 沖縄県)'
       title: Prefecture
     ResourceNotFoundError:
       type: object
@@ -511,11 +513,15 @@ components:
       minimum: 0
       description: 総件数
       title: TotalCount
+      examples:
+        - 100
     TotalPages:
       type: integer
       minimum: 0
       description: 総ページ数
       title: TotalPages
+      examples:
+        - 10
     UpdateUserRequest:
       type: object
       required:
@@ -527,7 +533,6 @@ components:
         - postalCode
         - prefecture
         - addressLine1
-        - addressLine2
       properties:
         firstName:
           $ref: '#/components/schemas/FirstName'

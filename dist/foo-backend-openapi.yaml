@@ -149,6 +149,8 @@ components:
       minimum: 1
       description: 現在のページ番号
       title: CurrentPage
+      examples:
+        - 1
     ErrorItem:
       type: object
       required:
@@ -247,6 +249,8 @@ components:
       minimum: 1
       description: 1ページあたりの件数
       title: PerPage
+      examples:
+        - 10
     ProductId:
       type: string
       pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$
@@ -291,8 +295,12 @@ components:
       minimum: 0
       description: 総件数
       title: TotalCount
+      examples:
+        - 100
     TotalPages:
       type: integer
       minimum: 0
       description: 総ページ数
       title: TotalPages
+      examples:
+        - 10
