@@ -5,7 +5,7 @@ lefthook により以下の Git フックが自動実行される（`lefthook.ya
 - **pre-commit**: `.tsp` がステージされているとき、`pnpm format` でスキーマをフォーマットし、ステージ済みの `.tsp` をステージし直す（`stage_fixed`）
 - **commit-msg**: commitlint でコミットメッセージを検証する
 
-コミットメッセージは以下の prefix を使用する（`.commitlintrc.yaml` 参照）。
+コミットメッセージは以下の prefix を使用する（`commitlint.config.js` 参照）。
 
 | prefix | 用途 |
 |--------|------|

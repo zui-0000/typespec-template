@@ -18,6 +18,9 @@ importers:
       '@commitlint/config-conventional':
         specifier: 21.3.0
         version: 21.3.0
+      '@commitlint/types':
+        specifier: 21.3.0
+        version: 21.3.0
       '@typespec/compiler':
         specifier: 1.19.0
         version: 1.19.0
