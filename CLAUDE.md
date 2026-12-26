@@ -1,4 +1,4 @@
-# TypeSpec OpenAPI Template
+# TypeSpec Template
 
 TypeSpec を使用した API スキーマ定義のテンプレートリポジトリ。
 バックエンドサービスごとに OpenAPI (YAML) を出力する。
