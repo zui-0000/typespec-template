@@ -72,13 +72,16 @@ APIからの出力（レスポンスボディそのもの）。`{Action}{Resourc
 import "./NewScalar.tsp";
 ```
 
-import の順序はアルファベット順に揃える。
+import の順序は、サブフォルダの `index.tsp` を先に、残りをアルファベット順に揃える。
 
 ## デコレータの使い方
 
 ### `@summary`
 
-すべてのモデル・スカラーに必須。型名をそのまま記載する。
+すべてのモデル・スカラー・enum に必須。型名をそのまま記載する。
+
+例外は `common/response/` のモデル。ステータスコードとボディを束ねるだけで `components/schemas` に出ないため、
+`@summary` は付けず、応答の `description` になる `/** */` だけを書く。
 
 ```tsp
 @summary("CreateUserRequest")
@@ -123,6 +126,28 @@ scalar CreatedAt extends utcDateTime;
 // モデルの @example 内で使う場合
 @example(#{ createdAt: CreatedAt.fromISO("2025-01-01T12:00:00Z") })
 ```
+
+## enum の値
+
+値は**DB に保持する値**をそのまま使う（`Gender` は `0` / `1`）。このスキーマはバックエンドのデータの持ち方を表すもので、
+画面で扱いやすい文字列への変換はフロントエンドが持つ。
+
+値の意味は、**enum 自体の `@doc`** にも書く。メンバーに付けた `@doc` は OpenAPI に出力されず、
+YAML だけを読む側には `enum: [0, 1]` としか見えないため。
+
+```tsp
+@summary("Gender")
+@doc("性別 (0: 男性, 1: 女性)")
+enum Gender {
+  @doc("男性")
+  Male: 0,
+
+  @doc("女性")
+  Female: 1,
+}
+```
+
+`Prefecture` のように公開された規格の番号を使うときは、全部は並べず規格の名前を書く。
 
 ## common に入れる基準
 
