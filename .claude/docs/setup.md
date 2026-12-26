@@ -34,6 +34,6 @@ Swagger UI 上のドロップダウンでサービスを切り替えて確認で
 - **公開直後の版を入れない**: 公開から 1 日たっていない版は入れない（`minimumReleaseAge`）。
   上げようとして止まったら、1 日待ってから上げる
 - **公開の証明が弱い版を入れない**: 以前の版より provenance などが弱い版は入れない（`trustPolicy: no-downgrade`）。
-  例外にするときは `trustPolicyExclude` に版まで書き、上げるたびに確かめ直す
+  例外にするときは `trustPolicyExclude` に版まで書いて理由をコメントに残し、上げるたびに確かめ直す
 
 依存を上げるときは `pnpm check:updates` で確認し、`pnpm add -D <pkg>@<version>` で上げる。

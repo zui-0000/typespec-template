@@ -1,24 +1,15 @@
-# インストール時にスクリプトを実行してよいパッケージ
-# - lefthook: postinstall は lefthook install を呼ぶだけで、package.json の prepare と重複するので不要
 allowBuilds:
+  # postinstall がする lefthook install は、package.json の prepare でしている
   lefthook: false
 
-# pnpm add で版を固定して書く（^ を付けない）。版が動くのを、上げたときだけにするため
+# 依存を守る設定の理由と、止まったときの対応は .claude/docs/setup.md を参照
 savePrefix: ""
-
-# 1 つの版で全員の範囲を満たせるなら、その版にまとめる（既定は false）
-autoDedupe: true
-
-# サプライチェーン攻撃への備え。公開から 1 日たっていない版は入れない。
-# 止まっても minimumReleaseAgeExclude には足さず、1 日たってから上げる
-minimumReleaseAge: 1440
-
-# 以前の版より公開の証明（provenance など）が弱い版は入れない
+minimumReleaseAge: 1440 # 分（1 日）
 trustPolicy: no-downgrade
-# 例外にするときは trustPolicyExclude に版まで書き、理由をここに残して、上げるたびに確かめ直す
-# 使われなくなった trustPolicyExclude の項目を install のときに消す
 trustPolicyExcludePrune: true
 
-# autoDedupe などの解決設定を lockfile に記録する。ないと frozen でない install のたびに解決し直す
+autoDedupe: true
+
+# autoDedupe などの設定を lockfile に記録する。ないと frozen でない install のたびに解決し直す
 lockfile:
   includeResolutionSettings: true
