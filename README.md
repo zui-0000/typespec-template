@@ -13,6 +13,7 @@ pnpm build
 ```
 
 サンプルとして `hoge-backend`（users）と `foo-backend`（products）の 2 サービスを置いている。
+
 自分のサービスに置き換えるときは [サービスの追加方法](.claude/docs/implementation-conventions.md#サービスの追加方法) を参照。
 
 ## ドキュメント
